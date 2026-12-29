@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nouslide.github.io/frontend-portfolio/sitemap.xml
