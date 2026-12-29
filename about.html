@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <title>Обо мне</title>
+</head>
+<body class="highlight">
+    <header>
+        <h1>Обо мне</h1>
+        <nav aria-label="Главная навигация">
+            <ul class="navigate">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html" aria-current="page">Обо мне</a></li>
+                <li><a href="friends.html">Друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Моя группа</a></li>
+            </ul>
+        </nav>
+        <button id="theme" type="button" aria-pressed="false">Тёмная тема</button>
+    </header>
+
+    <main>
+        <section>
+            <h2>Моя история</h2>
+            <figure>
+                <img src="images/2.png"
+                     alt="Моя фотография"
+                     width="250">
+                <figcaption>Студент направления «Программная инженерия»</figcaption>
+            </figure>
+
+            <button id="details" aria-controls="bio" aria-expanded="false">Показать подробности</button>
+            <article id="bio" hidden>
+                <h3>Кто я?</h3>
+                <p>Я учусь в институте "СКФУ" по направлению
+                   «Программная инженерия».</p>
+                <p>Мне нравится разбираться в технологиях,
+                   решать задачи и создавать программы.</p>
+                <p>На странице <a href="hobbies.html">«Увлечения»</a>
+                   можно узнать о моих интересах.</p>
+            </article>
+        </section>
+
+        <section id="skills">
+            <h2>Мои навыки</h2>
+            <article>
+                <h3>Что я изучаю</h3>
+                <ul>
+                    <li>Основы программирования</li>
+                    <li>Язык C++</li>
+                    <li>HTML и структуру веб-страниц</li>
+                    <li>Решение алгоритмических задач</li>
+                </ul>
+            </article>
+        </section>
+
+        <aside>
+            <h2>Мой профиль</h2>
+            <p>Примеры моих проектов можно размещать
+               в <a href="https://github.com/NouSlide"
+                    target="_blank" rel="noopener noreferrer">
+                    GitHub
+               </a>.</p>
+        </aside>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Мои навыки">
+            <table>
+                <caption>Мои навыки</caption>
+                <thead>
+                    <tr>
+                    <th scope="col">Навык</th>
+                    <th scope="col">Уровень</th>
+                    <th scope="col">Год освоения</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <th scope="row">HTML</th>
+                    <td>Базовый</td>
+                    <td>2026</td>
+                </tr>
+                <tr>
+                    <th scope="row">CSS</th>
+                    <td>Базовый</td>
+                    <td>2026</td>
+                </tr>
+                <tr>
+                    <th scope="row">C++</th>
+                    <td>Начальный</td>
+                    <td>2026</td>
+                </tr>
+                </tbody>
+                <tfoot>
+                    <tr><td colspan="3">Всего навыков — 3</td></tr>
+                </tfoot>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <time id="clock"></time></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
