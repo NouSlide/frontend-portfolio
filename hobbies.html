@@ -15,11 +15,11 @@
                 <li><a href="index.html">Главная</a></li>
                 <li><a href="about.html">Обо мне</a></li>
                 <li><a href="friends.html">Друзья</a></li>
-                <li><a href="hobbies.html" aria-current="page">Увлечения</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
                 <li><a href="group.html">Моя группа</a></li>
             </ul>
         </nav>
-        <button id="theme" type="button" aria-pressed="false">Тёмная тема</button>
+        <button id="theme" type="button">Тёмная тема</button>
     </header>
 
     <main>
@@ -27,8 +27,8 @@
             <h2>Чем я люблю заниматься</h2>
             <img id="mainPhoto" src="images/4.jfif" alt="Программирование">
             <div class="thumbnails">
-                <button aria-pressed="true"><img src="images/4.jfif" alt="Программирование"></button>
-                <button aria-pressed="false"><img src="images/6.jfif" alt="Компьютерные игры"></button>
+                <button><img src="images/4.jfif" alt="Программирование"></button>
+                <button><img src="images/6.jfif" alt="Компьютерные игры"></button>
             </div>
 
             <article class="card">
@@ -36,7 +36,7 @@
                 <img src="images/4.jfif"
                      alt="Ноутбук с открытым редактором кода"
                      width="300">
-                <p class="important">Мне интересно писать программы,
+                <p>Мне интересно писать программы,
                    изучать языки программирования.</p>
             </article>
 
@@ -47,36 +47,35 @@
                      width="300">
                 <p>Я люблю играть в различные компьютерные офлайн игры</p>
             </article>
-
         </section>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Мои увлечения">
+        <div class="table-wrap">
             <table>
                 <caption>Мои увлечения</caption>
                 <thead>
                     <tr>
-                    <th scope="col">Название</th>
-                    <th scope="col">Описание</th>
-                    <th scope="col">Оценка</th>
+                        <th scope="col">Название</th>
+                        <th scope="col">Описание</th>
+                        <th scope="col">Оценка</th>
                     </tr>
                 </thead>
                 <tbody>
-                <tr>
-                    <th scope="row">Программирование</th>
-                    <td>Изучение языков и решение задач</td>
-                    <td>10 из 10</td>
-                </tr>
-                <tr>
-                    <th scope="row">Компьютерные игры</th>
-                    <td>Офлайн-игры</td>
-                    <td>8 из 10</td>
-                </tr>
+                    <tr>
+                        <th scope="row">Программирование</th>
+                        <td>Изучение языков и решение задач</td>
+                        <td>10 из 10</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Компьютерные игры</th>
+                        <td>Офлайн-игры</td>
+                        <td>8 из 10</td>
+                    </tr>
                 </tbody>
                 <tfoot>
                     <tr><td colspan="3">Всего увлечений — 2</td></tr>
                 </tfoot>
             </table>
         </div>
-        <section id="tasks">
+        <section>
             <h2>Мои задачи</h2>
             <form id="todo">
                 <label for="task">Новая задача</label>
@@ -84,7 +83,6 @@
                 <button>Добавить</button>
             </form>
             <ul id="taskList"></ul>
-            <output id="storageStatus"></output>
         </section>
     </main>
 

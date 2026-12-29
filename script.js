@@ -1,282 +1,210 @@
-'use strict';
-
-const select = selector => document.querySelector(selector);
-
-// Общие элементы всех страниц.
+// Часы и тема работают на всех страницах.
+const clock = document.getElementById("clock");
 function updateClock() {
-    select('#clock').textContent = new Date().toLocaleTimeString('ru-RU');
+    clock.textContent = new Date().toLocaleTimeString("ru-RU");
 }
 updateClock();
 setInterval(updateClock, 1000);
 
-const theme = select('#theme');
-theme.addEventListener('click', () => {
-    const dark = document.body.classList.toggle('dark');
-    theme.setAttribute('aria-pressed', dark);
-    theme.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+const theme = document.getElementById("theme");
+theme.addEventListener("click", function () {
+    document.body.classList.toggle("dark");
+    theme.textContent = document.body.classList.contains("dark") ? "Светлая тема" : "Тёмная тема";
 });
 
-// Блоки биографии и расписания открываются одной кнопкой.
-function toggleBlock(button, title) {
-    const block = document.getElementById(button.getAttribute('aria-controls'));
-    button.addEventListener('click', () => {
-        block.hidden = !block.hidden;
-        button.setAttribute('aria-expanded', !block.hidden);
-        button.textContent = (block.hidden ? 'Показать ' : 'Скрыть ') + title;
+// Главная страница
+const welcome = document.getElementById("welcome");
+if (welcome) {
+    const greeting = document.getElementById("greeting");
+    welcome.addEventListener("click", function () {
+        greeting.showModal();
     });
-}
-if (select('#details')) toggleBlock(select('#details'), 'подробности');
-if (select('#showSchedule')) toggleBlock(select('#showSchedule'), 'расписание');
+    document.getElementById("close").addEventListener("click", function () {
+        greeting.close();
+    });
 
-// Главная страница. Диалог и циклическая смена фотографий.
-function initHome() {
-    const dialog = select('#greeting');
-    select('#welcome').addEventListener('click', () => dialog.showModal());
-    select('#close').addEventListener('click', () => dialog.close());
-    const photos = ['nature1.jfif', 'nature2.jfif', 'nature3.jfif'];
-    let current = 0;
+    const photos = ["nature1.jfif", "nature2.jfif", "nature3.jfif"];
+    const slide = document.getElementById("slide");
+    let index = 0;
+
     function move(step) {
-        current = (current + step + photos.length) % photos.length;
-        select('#slide').src = 'images/' + photos[current];
-        select('#slide').alt = 'Пейзаж ' + (current + 1);
+        index = (index + step + photos.length) % photos.length;
+        slide.src = "images/" + photos[index];
+        slide.alt = "Пейзаж " + (index + 1);
     }
-    select('#previous').addEventListener('click', () => move(-1));
-    select('#next').addEventListener('click', () => move(1));
-}
-if (select('#welcome')) initHome();
+    document.getElementById("next").addEventListener("click", function () {
+        move(1);
+    });
+    document.getElementById("previous").addEventListener("click", function () {
+        move(-1);
+    });
 
-// Сообщения показываются под полями после отправки и при исправлении.
-function initFeedback(form) {
-    const fields = form.querySelectorAll('input, textarea');
+    // Проверяем поля формы и выводим ошибки под ними.
+    const feedback = document.getElementById("feedback");
+    const fields = feedback.querySelectorAll("input, textarea");
+
     function validate(field) {
-        let error = '';
-        if (field.type === 'checkbox' && !field.checked) {
-            error = 'Подтвердите согласие.';
-        } else if (field.type !== 'checkbox' && !field.value.trim()) {
-            error = 'Заполните поле.';
-        } else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
-            error = 'Введите адрес в формате name@example.org.';
-        } else if (field.minLength > 0 && field.value.trim().length < field.minLength) {
-            error = 'Введите минимум ' + field.minLength + ' символов.';
+        const error = document.getElementById(field.name + "Error");
+        error.textContent = field.validationMessage;
+        if (field.type === "text" || field.tagName === "TEXTAREA") {
+            if (!field.value.trim()) error.textContent = "Заполните поле.";
         }
-        document.getElementById(field.name + '-error').textContent = error;
-        field.setAttribute('aria-invalid', Boolean(error));
-        return !error;
+        return error.textContent === "";
     }
-    for (const field of fields) {
-        const hint = document.createElement('span');
-        hint.className = 'error';
-        hint.id = field.name + '-error';
-        field.setAttribute('aria-describedby', hint.id);
-        (field.closest('label') || field).after(hint);
-        field.addEventListener('input', () => {
-            form.querySelector('output').textContent = '';
-            if (field.hasAttribute('aria-invalid')) validate(field);
-        });
-    }
-    form.addEventListener('submit', event => {
+
+    feedback.addEventListener("submit", function (event) {
         event.preventDefault();
-        const valid = Array.from(fields, validate).every(Boolean);
-        form.querySelector('output').textContent = valid ? 'Проверка пройдена. Учебная форма.' : '';
-        if (!valid) form.querySelector('[aria-invalid="true"]').focus();
-    });
-}
-if (select('#feedback')) initFeedback(select('#feedback'));
-
-// Статический сайт проверяет данные локально.
-function initForms() {
-    const confirm = select('#confirm');
-    if (confirm) {
-        const password = select('#password');
-        function checkMatch() {
-            confirm.setCustomValidity(password.value === confirm.value ? '' : 'Пароли должны совпадать.');
+        let valid = true;
+        for (const field of fields) {
+            if (!validate(field)) valid = false;
         }
-        password.addEventListener('input', checkMatch);
-        confirm.addEventListener('input', checkMatch);
-    }
-    for (const form of document.querySelectorAll('form[method="post"]:not(#feedback)')) {
-        const status = form.querySelector('output');
-        form.addEventListener('input', () => status.textContent = '');
-        form.addEventListener('submit', event => {
-            event.preventDefault();
-            status.textContent = 'Данные проверены. Учебная форма.';
-        });
-    }
-}
-initForms();
-
-// Список друзей. Имя вставляется как текст.
-function initFriends() {
-    const form = select('#friend');
-    const input = select('#friendName');
-    select('#addFriend').addEventListener('click', () => {
-        form.hidden = false;
-        input.focus();
+        feedback.querySelector("output").textContent = valid ? "Проверка пройдена." : "";
     });
-    form.addEventListener('submit', event => {
+
+    feedback.addEventListener("input", function (event) {
+        validate(event.target);
+        feedback.querySelector("output").textContent = "";
+    });
+}
+
+// Показ и скрытие биографии или расписания.
+function toggleBlock(button, block, title) {
+    button.addEventListener("click", function () {
+        block.hidden = !block.hidden;
+        button.textContent = (block.hidden ? "Показать " : "Скрыть ") + title;
+    });
+}
+
+const details = document.getElementById("details");
+if (details) {
+    toggleBlock(details, document.getElementById("bio"), "подробности");
+}
+
+// Добавление друга в список
+const friend = document.getElementById("friend");
+if (friend) {
+    const name = document.getElementById("friendName");
+    document.getElementById("addFriend").addEventListener("click", function () {
+        friend.hidden = false;
+        name.focus();
+    });
+    friend.addEventListener("submit", function (event) {
         event.preventDefault();
-        const item = document.createElement('li');
-        item.textContent = input.value.trim();
-        select('.info-friends ol').appendChild(item);
-        form.reset();
-        form.hidden = true;
-        select('#addFriend').focus();
+        const item = document.createElement("li");
+        item.textContent = name.value.trim();
+        document.querySelector("ol").appendChild(item);
+        friend.reset();
+        friend.hidden = true;
     });
 }
-if (select('#friend')) initFriends();
 
-// Галерея и список задач на странице увлечений.
-function initGallery() {
-    const buttons = document.querySelectorAll('.thumbnails button');
-    for (const button of buttons) {
-        button.addEventListener('click', () => {
-            const image = button.querySelector('img');
-            select('#mainPhoto').src = image.src;
-            select('#mainPhoto').alt = image.alt;
-            buttons.forEach(item => item.setAttribute('aria-pressed', item === button));
+// Галерея и список задач
+const todo = document.getElementById("todo");
+if (todo) {
+    const photo = document.getElementById("mainPhoto");
+    for (const image of document.querySelectorAll(".thumbnails img")) {
+        image.parentElement.addEventListener("click", function () {
+            photo.src = image.src;
+            photo.alt = image.alt;
         });
     }
-}
 
-function initTasks() {
-    const list = select('#taskList');
-    const input = select('#task');
-    const key = 'portfolio-tasks';
-    let tasks = [];
-    function storageError() {
-        select('#storageStatus').textContent = 'Хранилище недоступно. Задачи останутся до перезагрузки.';
-    }
-    try {
-        const saved = JSON.parse(localStorage.getItem(key) || '[]');
-        if (Array.isArray(saved)) {
-            tasks = saved.filter(item => typeof item?.text === 'string' && typeof item.done === 'boolean');
-        }
-    } catch {
-        storageError();
-    }
+    const input = document.getElementById("task");
+    const list = document.getElementById("taskList");
+    const tasks = JSON.parse(localStorage.getItem("portfolio-tasks")) || [];
+
     function save() {
-        try {
-            localStorage.setItem(key, JSON.stringify(tasks));
-            select('#storageStatus').textContent = '';
-        } catch {
-            storageError();
-        }
+        localStorage.setItem("portfolio-tasks", JSON.stringify(tasks));
     }
-    function render() {
-        list.replaceChildren();
-        for (const task of tasks) {
-            const item = document.createElement('li');
-            const label = document.createElement('label');
-            label.className = 'choice';
-            const check = document.createElement('input');
-            check.type = 'checkbox';
-            check.checked = task.done;
-            check.addEventListener('change', () => {
-                task.done = check.checked;
-                save();
-            });
-            const text = document.createElement('span');
-            text.textContent = task.text;
-            label.append(check, text);
-            const remove = document.createElement('button');
-            remove.textContent = 'Удалить';
-            remove.addEventListener('click', () => {
-                tasks = tasks.filter(item => item !== task);
-                save();
-                render();
-            });
-            item.append(label, remove);
-            list.appendChild(item);
-        }
+
+    function showTask(task) {
+        const item = document.createElement("li");
+        const check = document.createElement("input");
+        check.type = "checkbox";
+        check.checked = task.done;
+        check.addEventListener("change", function () {
+            task.done = check.checked;
+            save();
+        });
+
+        const remove = document.createElement("button");
+        remove.textContent = "Удалить";
+        remove.addEventListener("click", function () {
+            tasks.splice(tasks.indexOf(task), 1);
+            item.remove();
+            save();
+        });
+        item.append(check, task.text, remove);
+        list.appendChild(item);
     }
-    select('#todo').addEventListener('submit', event => {
+
+    for (const task of tasks) showTask(task);
+    todo.addEventListener("submit", function (event) {
         event.preventDefault();
-        tasks.push({ text: input.value.trim(), done: false });
-        input.value = '';
+        const task = { text: input.value.trim(), done: false };
+        tasks.push(task);
+        showTask(task);
         save();
-        render();
-        input.focus();
+        input.value = "";
     });
-    render();
-}
-if (select('#todo')) {
-    initGallery();
-    initTasks();
 }
 
-// При фильтрации переносим ячейку дня к первой видимой строке.
-function initSearch() {
-    const groups = Array.from(document.querySelectorAll('#schedule tbody'), body => ({
-        day: body.querySelector('th'),
-        rows: Array.from(body.rows)
-    }));
-    const search = select('#search');
-    function filter() {
+// Расписание и карта
+const schedule = document.getElementById("schedule");
+if (schedule) {
+    toggleBlock(document.getElementById("showSchedule"), schedule, "расписание");
+    const search = document.getElementById("search");
+    const rows = schedule.querySelectorAll("tbody tr");
+
+    search.addEventListener("input", function () {
         const query = search.value.trim().toLowerCase();
-        let count = 0;
-        for (const {day, rows} of groups) {
-            day.remove();
-            for (const row of rows) {
-                const text = day.textContent + ' ' + row.textContent;
-                row.hidden = !text.toLowerCase().includes(query);
-            }
-            const visible = rows.filter(row => !row.hidden);
-            const first = visible[0] || rows[0];
-            first.prepend(day);
-            day.rowSpan = visible.length || rows.length;
-            count += visible.length;
+        for (const row of rows) {
+            row.hidden = !row.textContent.toLowerCase().includes(query);
         }
-        select('#found').textContent = 'Найдено занятий — ' + count;
-        select('#schedule tfoot td').textContent = 'Показано занятий — ' + count;
-    }
-    search.addEventListener('input', filter);
-    filter();
-}
+    });
 
-// Координаты метки остаются относительными при изменении ширины карты.
-function initMap() {
-    const map = select('#map');
-    const marker = select('#marker');
-    let x = 50;
-    let y = 50;
-    function place(left, top) {
-        x = Math.max(0, Math.min(100, Math.round(left)));
-        y = Math.max(0, Math.min(100, Math.round(top)));
-        marker.hidden = false;
-        marker.style.left = x + '%';
-        marker.style.top = y + '%';
-        select('#coords').textContent = 'X = ' + x + '%, Y = ' + y + '%';
-    }
-    map.addEventListener('click', event => {
+    const map = document.getElementById("map");
+    const marker = document.getElementById("marker");
+    map.addEventListener("click", function (event) {
         const box = map.getBoundingClientRect();
-        place(100 * (event.clientX - box.left) / box.width,
-              100 * (event.clientY - box.top) / box.height);
+        const x = Math.round((event.clientX - box.left) * 100 / box.width);
+        const y = Math.round((event.clientY - box.top) * 100 / box.height);
+        marker.hidden = false;
+        marker.style.left = x + "%";
+        marker.style.top = y + "%";
+        document.getElementById("coords").textContent = "X = " + x + "%, Y = " + y + "%";
     });
-    map.addEventListener('keydown', event => {
-        const steps = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
-        const step = steps[event.key];
-        if (step) {
+}
+
+// Появление блоков при прокрутке
+const observer = new IntersectionObserver(function (entries) {
+    for (const entry of entries) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    }
+});
+for (const block of document.querySelectorAll("main > section, main > form")) {
+    observer.observe(block);
+}
+
+
+// В итоговом проекте проверяем также подписку и регистрацию.
+const registration = document.getElementById("registration");
+if (registration) {
+    const password = document.getElementById("password");
+    const confirm = document.getElementById("confirm");
+    registration.addEventListener("input", function () {
+        confirm.setCustomValidity(password.value === confirm.value ? "" : "Пароли не совпадают.");
+    });
+}
+
+for (const form of document.querySelectorAll('form[method="post"]')) {
+    if (form.id !== "feedback") {
+        form.addEventListener("submit", function (event) {
             event.preventDefault();
-            place(x + step[0], y + step[1]);
-        }
-    });
+            form.querySelector("output").textContent = "Проверка пройдена.";
+        });
+    }
 }
-if (select('#map')) {
-    initSearch();
-    initMap();
-}
-
-// Анимация срабатывает один раз при первом появлении блока.
-if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                observer.unobserve(entry.target);
-            }
-        }
-    });
-    document.querySelectorAll('main > section, main > form, .table-wrap, aside')
-        .forEach(block => observer.observe(block));
-}
-

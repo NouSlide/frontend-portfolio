@@ -16,10 +16,10 @@
                 <li><a href="about.html">Обо мне</a></li>
                 <li><a href="friends.html">Друзья</a></li>
                 <li><a href="hobbies.html">Увлечения</a></li>
-                <li><a href="group.html" aria-current="page">Моя группа</a></li>
+                <li><a href="group.html">Моя группа</a></li>
             </ul>
         </nav>
-        <button id="theme" type="button" aria-pressed="false">Тёмная тема</button>
+        <button id="theme" type="button">Тёмная тема</button>
     </header>
 
     <main>
@@ -31,66 +31,61 @@
                      alt="Общая фотография учебной группы или эмблема"
                      width="100">
             </figure>
-
         </section>
-<button id="showSchedule" aria-expanded="false" aria-controls="schedule">Показать расписание</button>
-<section id="schedule" hidden>
-    <label for="search">Поиск по расписанию</label>
-    <input id="search" type="search" placeholder="Предмет, день или время">
-    <output id="found"></output>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Расписание занятий (пример)">
-        <table>
-            <caption>Расписание занятий (пример)</caption>
-            <thead>
-                <tr>
-                <th scope="col">День</th>
-                <th scope="col">Время</th>
-                <th scope="col">Предмет</th>
-                <th scope="col">Подгруппа</th>
-                </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <th scope="rowgroup" rowspan="2">Понедельник</th>
-                <td>08:00</td>
-                <td>Математика</td>
-                <td>Общая</td>
-            </tr>
-            <tr>
-                <td>09:50</td>
-                <td>Программирование</td>
-                <td>2-я</td>
-            </tr>
-        </tbody>
-            <tbody>
-            <tr>
-                <th scope="rowgroup" rowspan="2">Среда</th>
-                <td>09:50</td>
-                <td>Английский язык</td>
-                <td>2-я</td>
-            </tr>
-            <tr>
-                <td>11:40</td>
-                <td>Веб-разработка</td>
-                <td>Общая</td>
-            </tr>
-            </tbody>
-            <tfoot>
-                <tr><td colspan="4">Всего занятий — 4</td></tr>
-            </tfoot>
-        </table>
-    </div>
-</section>
-<section>
-    <h2>Схема учебного городка</h2>
-    <p>Выберите место на карте. Координаты указаны в процентах от левого верхнего угла.</p>
-    <div id="map" tabindex="0" role="group" aria-label="Карта. Стрелки перемещают метку">
-        <span>Учебный корпус</span><span>Библиотека</span>
-        <span>Стадион</span><span>Общежитие</span>
-        <b id="marker" hidden></b>
-    </div>
-    <output id="coords" aria-live="polite"></output>
-</section>
+        <button id="showSchedule">Показать расписание</button>
+        <section id="schedule" hidden>
+            <label for="search">Поиск по расписанию</label>
+            <input id="search" type="search" placeholder="Предмет, день или время">
+            <div class="table-wrap">
+                <table>
+                    <caption>Расписание занятий (пример)</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">День</th>
+                            <th scope="col">Время</th>
+                            <th scope="col">Предмет</th>
+                            <th scope="col">Подгруппа</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Понедельник</th>
+                            <td>08:00</td>
+                            <td>Математика</td>
+                            <td>Общая</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Понедельник</th>
+                            <td>09:50</td>
+                            <td>Программирование</td>
+                            <td>2-я</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Среда</th>
+                            <td>09:50</td>
+                            <td>Английский язык</td>
+                            <td>2-я</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Среда</th>
+                            <td>11:40</td>
+                            <td>Веб-разработка</td>
+                            <td>Общая</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section>
+            <h2>Схема учебного городка</h2>
+            <p>Выберите место на карте. Координаты указаны в процентах от левого верхнего угла.</p>
+            <div id="map">
+                <span>Учебный корпус</span><span>Библиотека</span>
+                <span>Стадион</span><span>Общежитие</span>
+                <b id="marker" hidden></b>
+            </div>
+            <output id="coords" aria-live="polite"></output>
+        </section>
         <form method="post" id="registration" enctype="multipart/form-data">
             <fieldset>
                 <legend>Регистрация в группе</legend>
@@ -99,11 +94,11 @@
                 <label for="last">Фамилия</label>
                 <input id="last" name="last" type="text" required minlength="2" maxlength="50">
                 <label for="birth">Дата рождения</label>
-                <input id="birth" name="birth" type="date" required max="2026-12-29">
-                <fieldset class="gender">
+                <input id="birth" name="birth" type="date" required>
+                <fieldset>
                     <legend>Пол</legend>
-                    <label class="choice"><input type="radio" name="gender" value="m" required> Мужской</label>
-                    <label class="choice"><input type="radio" name="gender" value="f"> Женский</label>
+                    <label><input type="radio" name="gender" value="m" required> Мужской</label>
+                    <label><input type="radio" name="gender" value="f"> Женский</label>
                 </fieldset>
                 <label for="country">Страна</label>
                 <select name="country" id="country" required>
@@ -119,7 +114,7 @@
                 <input id="confirm" name="confirm" type="password" required minlength="8" autocomplete="new-password">
                 <label for="photo">Фотография</label>
                 <input id="photo" name="photo" type="file" required accept="image/png,image/jpeg">
-                <label class="choice"><input type="checkbox" name="terms" required> Согласен на обработку данных</label>
+                <label><input type="checkbox" name="terms" required> Согласен на обработку данных</label>
                 <button type="submit">Зарегистрироваться</button>
                 <output aria-live="polite"></output>
             </fieldset>
