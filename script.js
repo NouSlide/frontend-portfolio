@@ -227,6 +227,7 @@ function initSearch() {
             count += visible.length;
         }
         select('#found').textContent = 'Найдено занятий — ' + count;
+        select('#schedule tfoot td').textContent = 'Показано занятий — ' + count;
     }
     search.addEventListener('input', filter);
     filter();
